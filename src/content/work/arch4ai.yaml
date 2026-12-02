@@ -2,6 +2,11 @@ title: arch4ai
 organization: arch4ai
 kind: project
 link: https://arch4ai.com/
+preview:
+  image: https://arch4ai.com/og/home.en.jpg
+  alt: "arch4ai preview showing a house in the 3D editor"
+  width: 1200
+  height: 630
 description: >-
   A 3D architectural modeling tool that runs on your computer. Design in 3D
   or in plan view and generate floor plans, sections, elevations, and PDF
@@ -10,6 +15,11 @@ description: >-
 translations:
   pt-BR:
     title: arch4ai
+    preview:
+      image: https://arch4ai.com/og/home.pt-BR.jpg
+      alt: "Prévia do arch4ai com uma casa no editor 3D"
+      width: 1200
+      height: 630
     description: >-
       Uma ferramenta de modelagem arquitetônica em 3D que roda no seu
       computador. Projete em 3D ou em planta e gere plantas, cortes, fachadas
@@ -17,6 +27,11 @@ translations:
       interagir com o modelo via MCP.
   es:
     title: arch4ai
+    preview:
+      image: https://arch4ai.com/og/home.en.jpg
+      alt: "Vista previa de arch4ai con una casa en el editor 3D"
+      width: 1200
+      height: 630
     description: >-
       Una herramienta de modelado arquitectónico en 3D que se ejecuta en tu
       equipo. Diseña en 3D o en vista de planta y genera planos de planta,

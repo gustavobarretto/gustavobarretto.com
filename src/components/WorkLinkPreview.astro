@@ -1,0 +1,30 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  description?: string;
+  openLabel: string;
+  preview: { image: string; alt: string; width: number; height: number };
+}
+
+const { href, title, description, openLabel, preview } = Astro.props;
+const domain = new URL(href).hostname;
+---
+<a class="work-link-preview" href={href} target="_blank" rel="noopener noreferrer">
+  <div class="work-link-preview-bar">
+    <span>{domain}</span>
+    <span class="work-link-preview-action">{openLabel} <span aria-hidden="true">↗</span></span>
+  </div>
+  <img
+    src={preview.image}
+    alt={preview.alt}
+    width={preview.width}
+    height={preview.height}
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="work-link-preview-copy">
+    <h3 class="work-title">{title}</h3>
+    {description && <p>{description}</p>}
+  </div>
+</a>

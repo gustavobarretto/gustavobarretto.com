@@ -19,6 +19,7 @@ export const messages = {
       biography: "Read my backstory",
       experience: "Experience",
       project: "Personal project",
+      openSite: "Open site",
       empty: "Work and projects will appear here.",
     },
     backstory: {
@@ -61,6 +62,7 @@ export const messages = {
       biography: "Conheça minha trajetória",
       experience: "Experiência",
       project: "Projeto pessoal",
+      openSite: "Abrir site",
       empty: "Os trabalhos e projetos aparecerão aqui.",
     },
     backstory: {
@@ -103,6 +105,7 @@ export const messages = {
       biography: "Conoce mi trayectoria",
       experience: "Experiencia",
       project: "Proyecto personal",
+      openSite: "Abrir sitio",
       empty: "Los trabajos y proyectos aparecerán aquí.",
     },
     backstory: {

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import WorkHighlights from "@/components/WorkHighlights.astro";
+import WorkLinkPreview from "@/components/WorkLinkPreview.astro";
 import { SITE } from "@/config";
 import { DEFAULT_LOCALE, sectionPath, type Locale } from "@/i18n";
 import { messages } from "@/messages";
@@ -16,10 +17,15 @@ const work = (await getCollection("work"))
     const secondDate = b.data.date?.valueOf() ?? Number.NEGATIVE_INFINITY;
     return firstDate === secondDate ? a.id.localeCompare(b.id) : secondDate - firstDate;
   })
-  .map(({ data }) => ({
-    ...data,
-    ...(locale === DEFAULT_LOCALE ? undefined : data.translations?.[locale]),
-  }));
+  .map(({ data }) => {
+    const localized = {
+      ...data,
+      ...(locale === DEFAULT_LOCALE ? undefined : data.translations?.[locale]),
+    };
+    const { link, preview } = localized;
+    const linkPreview = link && preview ? { href: link, preview } : undefined;
+    return { ...localized, linkPreview };
+  });
 ---
 <BaseLayout title={nav.work} description={copy.description} locale={locale} section="work">
   <header class="profile">
@@ -50,12 +56,21 @@ const work = (await getCollection("work"))
                 <p class="work-kind">{copy[data.kind]}</p>
               </div>
               <div>
-                <h3 class="work-title">
-                  {data.link ? <a href={data.link} target="_blank" rel="noopener noreferrer">{data.role ?? data.title}</a> : data.role ?? data.title}
-                </h3>
-                {(data.description || data.details.length > 0 || data.highlights.length > 0) && (
+                {data.linkPreview ? (
+                  <WorkLinkPreview
+                    {...data.linkPreview}
+                    title={data.role ?? data.title}
+                    description={data.description}
+                    openLabel={copy.openSite}
+                  />
+                ) : (
+                  <h3 class="work-title">
+                    {data.link ? <a href={data.link} target="_blank" rel="noopener noreferrer">{data.role ?? data.title}</a> : data.role ?? data.title}
+                  </h3>
+                )}
+                {((!data.linkPreview && data.description) || data.details.length > 0 || data.highlights.length > 0) && (
                   <div class="editorial-copy">
-                    {data.description && <p>{data.description}</p>}
+                    {!data.linkPreview && data.description && <p>{data.description}</p>}
                     {data.details.map((paragraph) => <p>{paragraph}</p>)}
                     <WorkHighlights highlights={data.highlights} />
                   </div>

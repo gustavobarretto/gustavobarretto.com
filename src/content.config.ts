@@ -24,6 +24,12 @@ const workHighlights = z.array(z.object({
 const workText = z.object({
   title: z.string(),
   description: z.string().optional(),
+  preview: z.object({
+    image: z.string().url(),
+    alt: z.string(),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+  }).optional(),
   period: z.string().optional(),
   role: z.string().optional(),
   details: z.array(z.string()).default([]),

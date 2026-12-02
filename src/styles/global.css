@@ -243,6 +243,34 @@
 .work-title a { color: var(--highlight); text-underline-offset: .18em; }
 .work-title a:hover, .work-title a:focus-visible { text-decoration: underline; }
 
+.work-link-preview {
+  display: block;
+  max-width: 40rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: .625rem;
+  text-decoration: none;
+}
+
+.work-link-preview:hover { border-color: var(--highlight); }
+
+.work-link-preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  padding: .65rem 1rem;
+  font-size: .875rem;
+  color: var(--muted);
+}
+
+.work-link-preview-action { color: var(--highlight); font-weight: 650; }
+.work-link-preview img { display: block; width: 100%; height: auto; background: var(--surface); }
+.work-link-preview-copy { padding: 1rem; }
+.work-link-preview-copy p { color: var(--muted); }
+.work-link-preview + .editorial-copy { margin-block-start: 1rem; }
+
 .editorial-copy {
   max-width: 64ch;
   font-size: 1rem;
